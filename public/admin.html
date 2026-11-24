@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel Administrativo | VendedorDoZero</title>
+<style>
+body{background:#080b12;color:white;font-family:Arial;padding:20px}
+.container{max-width:850px;margin:auto}
+.card{background:#151b28;padding:22px;border-radius:12px;margin:15px 0}
+input{padding:13px;width:90%;background:#080b12;color:white;border:1px solid #555;border-radius:7px}
+button{padding:11px;border:0;border-radius:7px;margin:5px;cursor:pointer}
+.approve{background:#168544;color:white}
+.reject{background:#b83232;color:white}
+h1{color:#d4ad55}
+.student{border-bottom:1px solid #394355;padding:15px 0}
+small{color:#bbb}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>VENDEDOR DO ZERO</h1>
+<h2>Painel administrativo</h2>
+
+<div class="card" id="login">
+<h3>Entrar no painel</h3>
+<input type="password" id="password" placeholder="Senha administrativa">
+<br><br>
+<button onclick="entrar()">ENTRAR</button>
+<p id="msg"></p>
+</div>
+
+<div class="card" id="dashboard" hidden>
+<h2>Gerenciar pagamentos</h2>
+<button onclick="carregar()">ATUALIZAR LISTA</button>
+<button onclick="sair()">SAIR</button>
+<div id="lista"></div>
+</div>
+</div>
+
+<script>
+async function entrar(){
+ const password=document.getElementById('password').value;
+ const r=await fetch('/api/admin/login',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({password})
+ });
+ const d=await r.json();
+ if(!r.ok){
+  document.getElementById('msg').textContent=d.error;
+  return;
+ }
+ document.getElementById('login').hidden=true;
+ document.getElementById('dashboard').hidden=false;
+ carregar();
+}
+
+async function carregar(){
+ const r=await fetch('/api/admin/students');
+ if(!r.ok){alert('Sessão expirada. Entre novamente.');return;}
+ const alunos=await r.json();
+ const lista=document.getElementById('lista');
+ lista.replaceChildren();
+
+ if(!alunos.length){
+  lista.textContent='Nenhum aluno cadastrado.';
+  return;
+ }
+
+ alunos.forEach(a=>{
+  const div=document.createElement('div');
+  div.className='student';
+
+  const nome=document.createElement('h3');
+  nome.textContent=a.name;
+  const email=document.createElement('p');
+  email.textContent=a.email;
+  const comprovante=document.createElement('p');
+  comprovante.textContent='Comprovante/identificador: '+a.transactionId;
+  const status=document.createElement('small');
+  status.textContent='Status: '+a.status;
+
+  div.append(nome,email,comprovante,status);
+
+  if(a.status==='pending'){
+   const aprovar=document.createElement('button');
+   aprovar.className='approve';
+   aprovar.textContent='APROVAR PAGAMENTO';
+   aprovar.onclick=()=>acao(a.id,'approve');
+
+   const rejeitar=document.createElement('button');
+   rejeitar.className='reject';
+   rejeitar.textContent='REJEITAR';
+   rejeitar.onclick=()=>acao(a.id,'reject');
+
+   div.append(aprovar,rejeitar);
+  }
+  lista.append(div);
+ });
+}
+
+async function acao(id,tipo){
+ if(!confirm('Confirma esta ação?'))return;
+ const r=await fetch('/api/admin/students/'+encodeURIComponent(id)+'/'+tipo,{
+  method:'POST'
+ });
+ const d=await r.json();
+ if(!r.ok){alert(d.error||'Erro');return;}
+ alert(tipo==='approve'?'Aluno aprovado!':'Cadastro rejeitado!');
+ carregar();
+}
+
+async function sair(){
+ await fetch('/api/admin/logout',{method:'POST'});
+ location.reload();
+}
+</script>
+</body>
+</html>
