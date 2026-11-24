@@ -1,0 +1,8 @@
+{
+  "name": "vendedor-do-zero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma de curso com aprovação manual de pagamentos Pix",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2", "express-session": "^1.18.1", "qrcode": "^1.5.4"}
+}
