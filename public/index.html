@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VendedorDoZero</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080b12;
+ color:white;
+}
+header{
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #252b38;
+}
+.logo{font-size:27px;font-weight:bold;color:#d4ad55}
+.hero{
+ padding:65px 22px;
+ text-align:center;
+ background:linear-gradient(140deg,#111827,#080b12);
+}
+h1{font-size:38px}
+p{color:#b9c0ce;line-height:1.7}
+.gold{color:#d4ad55}
+.container{
+ max-width:650px;
+ margin:auto;
+ padding:25px;
+}
+.card{
+ background:#151b28;
+ border:1px solid #30394a;
+ border-radius:15px;
+ padding:24px;
+ margin:18px 0;
+}
+button{
+ background:#d4ad55;
+ color:#111;
+ border:0;
+ padding:15px 22px;
+ border-radius:9px;
+ font-weight:bold;
+ width:100%;
+ font-size:16px;
+ cursor:pointer;
+}
+input{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ border-radius:8px;
+ border:1px solid #394355;
+ background:#080b12;
+ color:white;
+}
+.price{font-size:38px;color:#d4ad55;font-weight:bold}
+footer{text-align:center;padding:30px;color:#888}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VENDEDOR DO ZERO</div>
+<p>Aprenda a vender pela internet</p>
+</header>
+
+<section class="hero">
+<h1>Comece a vender online <span class="gold">do zero</span></h1>
+<p>Aprenda a encontrar fornecedores, criar anúncios e começar suas vendas na Shopee e no Mercado Livre.</p>
+<div class="container">
+<div class="card">
+<h2>Curso completo</h2>
+<div class="price">R$ 19,90</div>
+<p>Acesso ao treinamento para iniciantes.</p>
+<button onclick="document.getElementById('inscricao').scrollIntoView({behavior:'smooth'})">
+QUERO COMEÇAR
+</button>
+</div>
+</div>
+</section>
+
+<div class="container">
+
+<div class="card">
+<h2>O que você vai aprender</h2>
+<p>✓ Como começar na Shopee</p>
+<p>✓ Como vender no Mercado Livre</p>
+<p>✓ Como encontrar fornecedores</p>
+<p>✓ Como criar anúncios</p>
+<p>✓ Como organizar suas primeiras vendas</p>
+</div>
+
+<div class="card" id="inscricao">
+<h2>Inscrição no curso</h2>
+<input id="nome" placeholder="Seu nome">
+<input id="email" type="email" placeholder="Seu e-mail">
+<button onclick="pagar()">CONTINUAR PARA PAGAMENTO</button>
+</div>
+
+<div class="card" id="pagamento" style="display:none">
+<h2>Pagamento via Pix</h2>
+<div class="price">R$ 19,90</div>
+<p>Copie a chave Pix abaixo e faça o pagamento.</p>
+<p id="chave">5501a69c-ff92-4503-a037-0aa85e211c17</p>
+<button onclick="copiarPix()">COPIAR CHAVE PIX</button>
+<p>Após pagar, envie o comprovante para solicitar a aprovação do acesso.</p>
+</div>
+
+<div class="card">
+<h2>Área do aluno</h2>
+<p>Seu acesso será liberado após a confirmação do pagamento.</p>
+</div>
+
+</div>
+
+<footer>
+VendedorDoZero © 2026
+</footer>
+
+<script>
+function pagar(){
+ const nome=document.getElementById('nome').value;
+ const email=document.getElementById('email').value;
+
+ if(!nome || !email){
+  alert('Preencha seu nome e e-mail.');
+  return;
+ }
+
+ document.getElementById('pagamento').style.display='block';
+ document.getElementById('pagamento').scrollIntoView({behavior:'smooth'});
+}
+
+function copiarPix(){
+ const chave=document.getElementById('chave').innerText;
+ navigator.clipboard.writeText(chave);
+ alert('Chave Pix copiada!');
+}
+</script>
+
+</body>
+</html>
